@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 720" role="img" aria-label="The Comfort Crisis — book cover">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#14284a"/>
+      <stop offset="0.55" stop-color="#0c1020"/>
+      <stop offset="1" stop-color="#123a33"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="84%" cy="6%" r="70%">
+      <stop offset="0" stop-color="#6ee7b7" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#6ee7b7" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1280" height="720" fill="url(#bg)"/>
+  <rect width="1280" height="720" fill="url(#glow)"/>
+  <rect x="96" y="216" width="72" height="4" fill="#e8a33d"/>
+  <text x="96" y="372" fill="#f4efe6" font-family="Georgia, 'Times New Roman', serif" font-size="104" font-weight="600">The Comfort Crisis</text>
+  <text x="96" y="474" fill="#f5c678" font-family="Georgia, 'Times New Roman', serif" font-size="50" font-style="italic">Michael Easter</text>
+</svg>
