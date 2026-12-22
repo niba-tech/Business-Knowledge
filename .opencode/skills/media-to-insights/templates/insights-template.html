@@ -6,10 +6,12 @@
 <title>{{PAGE_TITLE}}</title>
 <!-- ------------------------------------------------------------------
      SKILL TEMPLATE — media-to-insights
+     Style model: seth-godin-insights.html (the canonical reference page).
      Replace every {{TOKEN}} and fill the body sections. Embed the
      thumbnail as a base64 data-URI in {{THUMB_SRC}} (see the note on the
      <img> below) so the page carries its own media. Styling comes from the
      hub's shared stylesheet (assets/css/style.css); keep that <link> as-is.
+     Keep the sticky <nav> and the matching <section id="..."> anchors.
      Optional external dependency: Google Fonts (graceful offline fallback).
 ------------------------------------------------------------------- -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -18,6 +20,15 @@
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+
+<nav>
+  <div class="wrap">
+    <a href="#tldr">The Takeaway</a>
+    <a href="#insights">Key Insights</a>
+    <a href="#apply">Apply Today</a>
+    <a href="#quotes">Quotes</a>
+  </div>
+</nav>
 
 <header class="hero">
   <div class="wrap">
@@ -30,7 +41,8 @@
     <div class="hero-art">
       <!-- NOTE: embed the source thumbnail as base64 for a self-contained file:
            python3 -c "import base64;print(base64.b64encode(open('thumb.jpg','rb').read()).decode())"
-           then put data:image/jpeg;base64,<that> into src. -->
+           then put data:image/jpeg;base64,<that> into src.
+           Use a 1280x720 (16:9) JPEG so the hero matches the style model. -->
       <img src="{{THUMB_SRC}}" alt="{{THUMB_ALT}}">
       <div class="glass">
         <div class="title">{{GLASS_TITLE}}</div>
@@ -52,21 +64,24 @@
      .quotes > .quote pull-quote wall
 
      Standard page flow used for podcast/long-form sources:
-     1)  TL;DR (tldr + stats)
-     2)  Framework / mental model (frame + optional steps)
-     3)  Key insights (grid of cards)
-     4)  Special topic panel (ai-panel if relevant)
+     1)  TL;DR (tldr + stats)                     -> <section id="tldr">
+     2)  Framework / mental model (frame + steps) -> <section id="framework">
+     3)  Key insights (grid of cards)             -> <section id="insights">
+     4)  Special topic panel (ai-panel if relevant) -> <section id="ai">
      5)  Agency / evidence section (stats) if the source cites research
-     6)  Concrete application (steps)
-     7)  Quotes worth keeping (quotes)
+     6)  Concrete application (steps)             -> <section id="apply">
+     7)  Quotes worth keeping (quotes)            -> <section id="quotes">
      8)  footer (credits + how this was made)
+
+     When you add a section, give it an id and add a matching <a href="#id">
+     link to the <nav> at the top so the sticky nav stays in sync.
 
      FOR SHALLOW SOURCES (articles / shorts): keep it tight — the
      full flow is overkill. Use: tldr, a compact grid of the 3-6
      core ideas, one steps block of applications, and quotes.
 ============================================================== -->
 
-<section>
+<section id="tldr">
   <div class="wrap">
     <div class="s-head">
       <div class="tag">The one-paragraph takeaway</div>
@@ -85,7 +100,7 @@
   </div>
 </section>
 
-<section>
+<section id="insights">
   <div class="wrap">
     <div class="s-head">
       <div class="tag">Key insights</div>
@@ -103,7 +118,7 @@
   </div>
 </section>
 
-<section>
+<section id="apply">
   <div class="wrap">
     <div class="s-head">
       <div class="tag">Concrete application · today</div>
@@ -124,7 +139,7 @@
   </div>
 </section>
 
-<section>
+<section id="quotes">
   <div class="wrap">
     <div class="s-head">
       <div class="tag">Quotes worth keeping</div>

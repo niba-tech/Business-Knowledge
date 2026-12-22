@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{{PAGE_TITLE}}</title>
+<!-- ------------------------------------------------------------------
+     SKILL TEMPLATE — media-to-insights (book review)
+     Style model: seth-godin-insights.html (the canonical reference page).
+     Replace every {{TOKEN}} and fill the body sections. Styling comes from
+     the hub's shared stylesheet (assets/css/style.css); keep that <link>.
+     Keep the sticky <nav> and the matching <section id="..."> anchors.
+     Cover art: 1280x720 (16:9) SVG or JPEG saved to
+     assets/img/books/<slug>-cover.svg and referenced with a relative path.
+------------------------------------------------------------------- -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,600;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a href="#tldr">The Takeaway</a>
+    <a href="#insights">Key Insights</a>
+    <a href="#apply">Apply Today</a>
+    <a href="#quotes">Quotes</a>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="kicker">{{KICKER}}</div>
+    <h1>{{HERO_TITLE}}<br><em>{{HERO_AUTHOR}}</em></h1>
+    <p class="sub">{{HERO_SUB}}</p>
+    <div class="meta">
+      {{HERO_CHIPS}}
+    </div>
+    <div class="hero-art">
+      <img src="{{COVER_SRC}}" alt="{{COVER_ALT}}">
+      <div class="glass">
+        <div class="title">{{GLASS_TITLE}}</div>
+        <div class="auth">{{GLASS_AUTH}}</div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="tldr">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="tag">The one-paragraph takeaway</div>
+      <h2>The one-paragraph takeaway</h2>
+    </div>
+    <div class="tldr">
+      <p>
+        {{TLDR_BODY}}
+      </p>
+    </div>
+    <div class="stats">
+      <div class="stat"><div class="v">{{STAT1_V}}</div><div class="l">{{STAT1_L}}</div></div>
+      <div class="stat"><div class="v">{{STAT2_V}}</div><div class="l">{{STAT2_L}}</div></div>
+      <div class="stat"><div class="v">{{STAT3_V}}</div><div class="l">{{STAT3_L}}</div></div>
+    </div>
+  </div>
+</section>
+
+<section id="insights">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="tag">Key insights</div>
+      <h2>Key insights</h2>
+    </div>
+    <div class="grid">
+      <!-- CARD template (copy per insight, renumber .num) -->
+      <div class="card">
+        <span class="num">{{INSIGHT_NUM}}</span>
+        <h3>{{INSIGHT_TITLE}}</h3>
+        <p>{{INSIGHT_BODY}}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="apply">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="tag">Concrete application · today</div>
+      <h2>Concrete application · today</h2>
+      <p>{{APPLY_INTRO}}</p>
+    </div>
+    <div class="steps">
+      <!-- STEP template (copy per action, renumber .n) -->
+      <div class="step">
+        <div class="n">{{STEP_NUM}}</div>
+        <div>
+          <h3>{{STEP_TITLE}}</h3>
+          <p>{{STEP_BODY}}</p>
+          <span class="when">{{STEP_WHEN}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="quotes">
+  <div class="wrap">
+    <div class="s-head">
+      <div class="tag">Quotes worth keeping</div>
+      <h2>Lines to pin somewhere you'll see them daily.</h2>
+    </div>
+    <div class="quotes">
+      <!-- QUOTE template (copy per quote) -->
+      <div class="quote"><p>{{QUOTE_TEXT}}</p><cite>{{QUOTE_CITE}}</cite></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-grid">
+    <div><b style="color:var(--cream)">Source</b> — {{SOURCE_LABEL}}</div>
+    <div><b style="color:var(--cream)">How this was made</b> — This page was produced from the book's content using the book-review skill: content distilled into key insights and concrete applications.</div>
+    <div style="font-size:12px;color:#6b7696">{{DISCLAIMER}}</div>
+  </div>
+</footer>
+
+</body>
+</html>
