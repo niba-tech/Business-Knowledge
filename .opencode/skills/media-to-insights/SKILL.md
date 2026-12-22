@@ -157,6 +157,9 @@ Copy the bundled template
 `<skill_base>/templates/insights-template.html` to
 `<hub>/<slug>-insights.html` and replace every `{{TOKEN}}`.
 
+The page links the hub's shared stylesheet (`assets/css/style.css`) — leave
+that `<link>` in place so every page shares the main page's style.
+
 Slug rules: honest, `kebab-case`, descriptive (e.g. `seth-godin-insights`).
 
 Filling the tokens:
@@ -183,19 +186,19 @@ block for the full recipe and the shallow-source variant).
 Self-containment checklist:
 
 - [ ] Thumbnail embedded as base64 data-URI (or `.hero-art` removed)
-- [ ] No local file references that break when the HTML is copied
-- [ ] Only external dependency is the optional Google Fonts `<link>` (degrades gracefully)
+- [ ] Page links the shared `assets/css/style.css` (keeps styling consistent)
+- [ ] Only other external dependency is the optional Google Fonts `<link>` (degrades gracefully)
 
 ## Step 6 — Register it in the hub
 
-Edit `<hub>/index.html`:
+Edit `<hub>/media-reviews.html`:
 
-1. Copy the whole `<a class="card">` block of the latest entry (there is a clearly marked template comment in the file: `NEW CARDS — copy the whole <a class="card"> block`).
-2. Change: `href` → the new slug, image reference (`assets/img/<slug>.jpg` — **copy the thumbnail into `<hub>/assets/img/`** with `cp <workdir>/thumb.jpg <hub>/assets/img/<slug>.jpg`), the tag-badge, the `.meta` date/source line, the card `<h3>` title, the 1–2 sentence `<p>` blurb, and the `go` label.
-3. Keep the `NEW CARDS:` comment marker in place so future entries can be added the same way. The "coming soon" placeholder can remain below the newest real card.
+1. Copy the whole `<a class="tile">` block of the latest entry.
+2. Change: `href` → the new slug, image reference (`assets/img/<slug>.jpg` — **copy the thumbnail into `<hub>/assets/img/`** with `cp <workdir>/thumb.jpg <hub>/assets/img/<slug>.jpg`), the `.tile-badge` label, the `.tile-meta` date/source line, the tile `<h3>` title, the 1–2 sentence `<p>` blurb, and the `.tile-go` label.
+3. Keep the `<div class="coming">` placeholder below the newest real tile.
 4. The hub uses **relative links** (`seth-godin-insights.html`, `assets/img/...`) so it works under the GitHub Pages sub-path — never use absolute GitHub URLs.
 
-**Important:** The Media section is identified by `<section id="media-section">`. When adding new cards, paste the new `<a class="card">` block **before the `<div class="coming">`** divider inside the Media section, so all media cards are grouped together.
+**Important:** Media tiles live inside `<div class="tiles">` in `media-reviews.html`. Paste the new `<a class="tile">` block **before the `<div class="coming">`** divider so all media tiles stay grouped together.
 
 ## Step 7 — Verify
 
